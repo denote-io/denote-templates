@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "denote.templates",
+  "name": "Templates",
+  "version": "0.1.0",
+  "description": "Insert note templates and expand reusable snippets, with date and note variables.",
+  "publisher": {
+    "name": "Denote",
+    "url": "https://github.com/denote-io/denote-templates"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/denote-io/denote-templates",
+  "icon": "icon.svg",
+  "category": "productivity",
+  "compatibility": {
+    "apiVersion": 1,
+    "minimumDenoteVersion": "1.1.14",
+    "maximumDenoteVersion": "2.0.0"
+  },
+  "permissions": [
+    {
+      "capability": "commands"
+    },
+    {
+      "capability": "sidebar"
+    },
+    {
+      "capability": "note-events"
+    },
+    {
+      "capability": "workspace-write"
+    }
+  ],
+  "entrypoint": "dist/index.js",
+  "documentation": "guide.md",
+  "settings": {
+    "version": 1,
+    "properties": {
+      "templatesFolder": {
+        "type": "string",
+        "title": "Templates folder",
+        "description": "Vault-relative folder that holds template notes.",
+        "default": "templates"
+      },
+      "snippetsFile": {
+        "type": "string",
+        "title": "Snippets note",
+        "description": "Vault-relative note whose level-two headings define snippets.",
+        "default": "templates/snippets.md"
+      },
+      "snippetPrefix": {
+        "type": "string",
+        "title": "Snippet shortcut prefix",
+        "description": "Punctuation typed before a snippet shortcut, such as ;; in ;;signature.",
+        "default": ";;"
+      },
+      "placement": {
+        "type": "select",
+        "title": "Insert templates",
+        "description": "Where a template goes in a note that already has text.",
+        "default": "end",
+        "options": [
+          {
+            "value": "end",
+            "label": "At the end of the note"
+          },
+          {
+            "value": "start",
+            "label": "At the start of the note"
+          }
+        ]
+      },
+      "dateFormat": {
+        "type": "string",
+        "title": "Date format",
+        "description": "Used by {{date}}. Tokens: YYYY, YY, MMMM, MMM, MM, M, DD, D, dddd, ddd, and [literal text].",
+        "default": "YYYY-MM-DD"
+      },
+      "timeFormat": {
+        "type": "string",
+        "title": "Time format",
+        "description": "Used by {{time}}. Tokens: HH, H, hh, h, mm, m, ss, s, A, and [literal text].",
+        "default": "HH:mm"
+      }
+    }
+  }
+}
