@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "denote.templates",
   "name": "Templates",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Insert note templates and expand reusable snippets, with date and note variables.",
   "publisher": {
     "name": "Denote",
